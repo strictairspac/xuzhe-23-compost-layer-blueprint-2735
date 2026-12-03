@@ -15,5 +15,18 @@ export type Parameters = Record<string, InputValue>
 
 export type Role = 'operator' | 'reviewer' | 'reader'
 export type Snapshot = { id: string; at: string; scenario: string; parameters: Parameters; inputs: string[]; result: Result }
-export type Handoff = { runId: string; at: string; note: string }
-export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; role: Role }
+export type LayerPlan = { itemId: string; name: string; planned: number; moistureRate: number; role: string }
+export type PlacedLayer = { itemId: string; name: string; planned: number; actual: number; moistureRate: number; at: string }
+export type LayeringSession = {
+  id: string
+  runId: string
+  at: string
+  plan: LayerPlan[]
+  sequence: string[]
+  placed: PlacedLayer[]
+  status: 'active' | 'complete'
+  finishedAt?: string
+  passed?: boolean
+}
+export type Handoff = { runId: string; at: string; note: string; layers?: PlacedLayer[]; passed?: boolean }
+export type State = { items: Item[]; runs: Snapshot[]; handoffs: Handoff[]; sessions: LayeringSession[]; role: Role }

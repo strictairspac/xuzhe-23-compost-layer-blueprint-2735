@@ -1,14 +1,14 @@
 import type { Finding, Item, Parameters, Result } from '../core/types'
 
-type Material = { weight: number; water: number; carbon: number; nitrogen: number }
+export type Material = { weight: number; water: number; carbon: number; nitrogen: number }
 type Stock = { item: Item; limit: number; rate: Material }
-type Amounts = { carbonStock: number; nitrogenStock: number }
-type Bound = { a: number; b: number; upper: number }
-const epsilon = 1e-8
+export type Amounts = { carbonStock: number; nitrogenStock: number }
+export type Bound = { a: number; b: number; upper: number }
+export const epsilon = 1e-8
 
-const zero: Material = { weight: 0, water: 0, carbon: 0, nitrogen: 0 }
+export const zero: Material = { weight: 0, water: 0, carbon: 0, nitrogen: 0 }
 
-function ingredients(item: Item): Material {
+export function ingredients(item: Item): Material {
   const water = Number(item.values.water) / 100
   return {
     weight: 1, water,
@@ -17,7 +17,7 @@ function ingredients(item: Item): Material {
   }
 }
 
-function apply(sum: Material, rate: Material, weight: number): Material {
+export function apply(sum: Material, rate: Material, weight: number): Material {
   return {
     weight: sum.weight + weight,
     water: sum.water + rate.water * weight,
@@ -26,7 +26,7 @@ function apply(sum: Material, rate: Material, weight: number): Material {
   }
 }
 
-function minimumAdditions(bounds: Bound[]): Amounts | undefined {
+export function minimumAdditions(bounds: Bound[]): Amounts | undefined {
   let best: Amounts | undefined
   let bestWeight = Infinity
   for (const [index, first] of bounds.entries()) {
@@ -51,11 +51,11 @@ function amount(value: number): string {
   return `${Number(value.toFixed(3))} kg`
 }
 
-function ratioOf(state: Material): number | undefined {
+export function ratioOf(state: Material): number | undefined {
   return state.nitrogen > 0 ? state.carbon / state.nitrogen : undefined
 }
 
-function moistureOf(state: Material): number | undefined {
+export function moistureOf(state: Material): number | undefined {
   return state.weight > 0 ? state.water / state.weight * 100 : undefined
 }
 
